@@ -194,7 +194,7 @@ export const LicensePage: React.FC<{ onNavigateHome: () => void }> = ({ onNaviga
       </p>
       <pre className="legal-license-pre">{`MIT License
 
-Copyright (c) 2026 Debother
+Copyright (c) 2026 Florian Hoffarth
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

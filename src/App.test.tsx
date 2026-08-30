@@ -64,7 +64,7 @@ describe('LineUp App UI', () => {
     const licenseLink = screen.getByRole('link', { name: 'License' });
     fireEvent.click(licenseLink);
     expect(screen.getByRole('heading', { level: 1, name: 'License' })).toBeInTheDocument();
-    expect(screen.getByText(/Copyright \(c\) 2026 Debother/i)).toBeInTheDocument();
+    expect(screen.getByText(/Copyright \(c\) 2026 Florian Hoffarth/i)).toBeInTheDocument();
   });
 
   it('populates and processes sample list when clicking Sample button', () => {
