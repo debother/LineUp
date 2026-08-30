@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import {
   transformList,
   TransformOptions,
@@ -8,6 +8,7 @@ import {
   DecorationMode,
   DelimiterMode,
 } from './lib/engine';
+import { ImprintPage, PrivacyPage, LicensePage } from './LegalPages';
 
 const SAMPLE_TEXT = `Berlin
   München  
@@ -19,10 +20,42 @@ HAMBURG
 Stuttgart
 Köln`;
 
+type ViewMode = 'app' | 'imprint' | 'privacy' | 'license';
+
+function getInitialView(): ViewMode {
+  if (typeof window === 'undefined') return 'app';
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+
+  if (path.includes('/imprint') || hash.includes('imprint')) return 'imprint';
+  if (path.includes('/privacy') || hash.includes('privacy')) return 'privacy';
+  if (path.includes('/license') || hash.includes('license')) return 'license';
+  return 'app';
+}
+
 export const App: React.FC = () => {
+  const [view, setView] = useState<ViewMode>(getInitialView);
   const [input, setInput] = useState<string>('');
   const [options, setOptions] = useState<TransformOptions>(DEFAULT_OPTIONS);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  useEffect(() => {
+    const handleLocationChange = () => {
+      setView(getInitialView());
+    };
+    window.addEventListener('popstate', handleLocationChange);
+    window.addEventListener('hashchange', handleLocationChange);
+    return () => {
+      window.removeEventListener('popstate', handleLocationChange);
+      window.removeEventListener('hashchange', handleLocationChange);
+    };
+  }, []);
+
+  const navigateTo = useCallback((targetPath: string) => {
+    window.history.pushState(null, '', targetPath);
+    setView(getInitialView());
+    window.scrollTo(0, 0);
+  }, []);
 
   const result = useMemo(() => {
     return transformList(input, options);
@@ -36,7 +69,6 @@ export const App: React.FC = () => {
         await navigator.clipboard.writeText(result.output);
         setCopyStatus('copied');
       } else {
-        // Fallback for environments where clipboard API is unavailable
         const textarea = document.createElement('textarea');
         textarea.value = result.output;
         textarea.style.position = 'fixed';
@@ -68,6 +100,16 @@ export const App: React.FC = () => {
   const handleLoadSample = useCallback(() => {
     setInput(SAMPLE_TEXT);
   }, []);
+
+  if (view === 'imprint') {
+    return <ImprintPage onNavigateHome={() => navigateTo('/')} />;
+  }
+  if (view === 'privacy') {
+    return <PrivacyPage onNavigateHome={() => navigateTo('/')} />;
+  }
+  if (view === 'license') {
+    return <LicensePage onNavigateHome={() => navigateTo('/')} />;
+  }
 
   // Transformation details for factual summary
   const details: string[] = [];
@@ -384,9 +426,37 @@ export const App: React.FC = () => {
           <span>·</span>
           <span>LineUp v0.1</span>
         </div>
-        <div>
-          <span>Your list stays in your browser.</span>
-        </div>
+        <nav className="footer-nav" aria-label="Footer legal links">
+          <a
+            href="/imprint/"
+            onClick={e => {
+              e.preventDefault();
+              navigateTo('/imprint/');
+            }}
+          >
+            Imprint
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/privacy/"
+            onClick={e => {
+              e.preventDefault();
+              navigateTo('/privacy/');
+            }}
+          >
+            Privacy
+          </a>
+          <span aria-hidden="true">·</span>
+          <a
+            href="/license/"
+            onClick={e => {
+              e.preventDefault();
+              navigateTo('/license/');
+            }}
+          >
+            License
+          </a>
+        </nav>
       </footer>
     </div>
   );

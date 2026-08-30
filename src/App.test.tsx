@@ -5,6 +5,7 @@ import { App } from './App';
 describe('LineUp App UI', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    window.history.pushState(null, '', '/');
   });
 
   it('renders masthead, trust statement, and empty workbench initially', () => {
@@ -26,6 +27,46 @@ describe('LineUp App UI', () => {
     expect(copyBtn).toBeDisabled();
   });
 
+  it('renders quiet legal navigation in footer', () => {
+    render(<App />);
+
+    expect(screen.getByRole('link', { name: 'Imprint' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Privacy' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'License' })).toBeInTheDocument();
+  });
+
+  it('navigates to Imprint, Privacy, and License pages and back', () => {
+    render(<App />);
+
+    // Click Imprint
+    const imprintLink = screen.getByRole('link', { name: 'Imprint' });
+    fireEvent.click(imprintLink);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Imprint' })).toBeInTheDocument();
+    expect(screen.getByText(/Florian Hoffarth/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ringstr\. 48/i)).toBeInTheDocument();
+    expect(screen.getByText(/64807 Dieburg/i)).toBeInTheDocument();
+    expect(screen.getByText('botherme@debother.com')).toBeInTheDocument();
+
+    // Click Back to LineUp
+    const backLink = screen.getByRole('link', { name: /Back to LineUp/i });
+    fireEvent.click(backLink);
+    expect(screen.getByLabelText('Your list input')).toBeInTheDocument();
+
+    // Click Privacy
+    const privacyLink = screen.getByRole('link', { name: 'Privacy' });
+    fireEvent.click(privacyLink);
+    expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
+    expect(screen.getByText(/Your list stays in your browser\./i)).toBeInTheDocument();
+    expect(screen.getByText(/No accounts/i)).toBeInTheDocument();
+
+    // Click License
+    const licenseLink = screen.getByRole('link', { name: 'License' });
+    fireEvent.click(licenseLink);
+    expect(screen.getByRole('heading', { level: 1, name: 'License' })).toBeInTheDocument();
+    expect(screen.getByText(/Copyright \(c\) 2026 Debother/i)).toBeInTheDocument();
+  });
+
   it('populates and processes sample list when clicking Sample button', () => {
     render(<App />);
 
@@ -39,7 +80,6 @@ describe('LineUp App UI', () => {
     expect(outputArea.value).toContain('Berlin');
     expect(outputArea.value).toContain('München');
 
-    // Summary should show input and output counts
     expect(screen.getByText(/input ·/i)).toBeInTheDocument();
   });
 
@@ -55,12 +95,9 @@ describe('LineUp App UI', () => {
 
     const outputArea = screen.getByLabelText('Clean list output') as HTMLTextAreaElement;
 
-    // By default: Remove empty lines is ON, Dedupe is OFF
-    // Input lines: Berlin (1), '  ' (2: empty), berlin (3), '' (4: empty), Munich (5) => 2 empty lines
     expect(outputArea.value).toBe('Berlin\nberlin\nMunich');
     expect(screen.getByText('2 empty lines removed')).toBeInTheDocument();
 
-    // Turn on Ignore case dedupe
     const ignoreCaseBtn = screen.getByRole('button', { name: 'Ignore case' });
     fireEvent.click(ignoreCaseBtn);
 
@@ -101,7 +138,6 @@ describe('LineUp App UI', () => {
     const outputArea = screen.getByLabelText('Clean list output') as HTMLTextAreaElement;
     expect(outputArea.value).toBe('1. First\n2. Second');
 
-    // Add custom prefix/suffix
     const prefixInput = screen.getByLabelText('Custom item prefix');
     const suffixInput = screen.getByLabelText('Custom item suffix');
 
