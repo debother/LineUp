@@ -1,30 +1,30 @@
 {
-  "name": "lineup",
-  "private": true,
-  "version": "0.1.0",
-  "license": "MIT",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview",
-    "test": "vitest run",
-    "test:watch": "vitest"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.5.0",
-    "@testing-library/react": "^16.0.1",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "@vitejs/plugin-react": "^4.3.3",
-    "jsdom": "^25.0.1",
-    "typescript": "^5.6.3",
-    "vite": "^5.4.10",
-    "vitest": "^2.1.4"
-  }
+    "name":  "lineup",
+    "private":  true,
+    "version":  "0.1.0",
+    "license":  "MIT",
+    "type":  "module",
+    "scripts":  {
+                    "dev":  "vite",
+                    "build":  "tsc -b \u0026\u0026 vite build \u0026\u0026 node -e \"const fs = require(\u0027fs\u0027); fs.mkdirSync(\u0027dist/license\u0027, {recursive: true}); fs.copyFileSync(\u0027dist/imprint/index.html\u0027, \u0027dist/license/index.html\u0027); fs.copyFileSync(\u0027dist/index.html\u0027, \u0027dist/404.html\u0027);\"",
+                    "preview":  "vite preview",
+                    "test":  "vitest run",
+                    "test:watch":  "vitest"
+                },
+    "dependencies":  {
+                         "react":  "^18.3.1",
+                         "react-dom":  "^18.3.1"
+                     },
+    "devDependencies":  {
+                            "@testing-library/dom":  "^10.4.0",
+                            "@testing-library/jest-dom":  "^6.5.0",
+                            "@testing-library/react":  "^16.0.1",
+                            "@types/react":  "^18.3.12",
+                            "@types/react-dom":  "^18.3.1",
+                            "@vitejs/plugin-react":  "^4.3.3",
+                            "jsdom":  "^25.0.1",
+                            "typescript":  "^5.6.3",
+                            "vite":  "^5.4.10",
+                            "vitest":  "^2.1.4"
+                        }
 }
