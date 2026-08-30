@@ -8,7 +8,7 @@ import {
   DecorationMode,
   DelimiterMode,
 } from './lib/engine';
-import { ImprintPage, PrivacyPage, LicensePage } from './LegalPages';
+import { LegalPage } from './LegalPages';
 
 const SAMPLE_TEXT = `Berlin
   München  
@@ -20,16 +20,25 @@ HAMBURG
 Stuttgart
 Köln`;
 
-type ViewMode = 'app' | 'imprint' | 'privacy' | 'license';
+type ViewMode = 'app' | 'legal';
 
 function getInitialView(): ViewMode {
   if (typeof window === 'undefined') return 'app';
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
 
-  if (path.includes('/imprint') || hash.includes('imprint')) return 'imprint';
-  if (path.includes('/privacy') || hash.includes('privacy')) return 'privacy';
-  if (path.includes('/license') || hash.includes('license')) return 'license';
+  if (
+    path.includes('/legal') ||
+    path.includes('/imprint') ||
+    path.includes('/privacy') ||
+    path.includes('/license') ||
+    hash.includes('imprint') ||
+    hash.includes('privacy') ||
+    hash.includes('license') ||
+    hash.includes('legal')
+  ) {
+    return 'legal';
+  }
   return 'app';
 }
 
@@ -101,14 +110,8 @@ export const App: React.FC = () => {
     setInput(SAMPLE_TEXT);
   }, []);
 
-  if (view === 'imprint') {
-    return <ImprintPage onNavigateHome={() => navigateTo('/')} />;
-  }
-  if (view === 'privacy') {
-    return <PrivacyPage onNavigateHome={() => navigateTo('/')} />;
-  }
-  if (view === 'license') {
-    return <LicensePage onNavigateHome={() => navigateTo('/')} />;
+  if (view === 'legal') {
+    return <LegalPage onNavigateHome={() => navigateTo('/')} />;
   }
 
   // Transformation details for factual summary
@@ -428,33 +431,13 @@ export const App: React.FC = () => {
         </div>
         <nav className="footer-nav" aria-label="Footer legal links">
           <a
-            href="/imprint/"
+            href="/legal/"
             onClick={e => {
               e.preventDefault();
-              navigateTo('/imprint/');
+              navigateTo('/legal/');
             }}
           >
-            Imprint
-          </a>
-          <span aria-hidden="true">·</span>
-          <a
-            href="/privacy/"
-            onClick={e => {
-              e.preventDefault();
-              navigateTo('/privacy/');
-            }}
-          >
-            Privacy
-          </a>
-          <span aria-hidden="true">·</span>
-          <a
-            href="/license/"
-            onClick={e => {
-              e.preventDefault();
-              navigateTo('/license/');
-            }}
-          >
-            License
+            Legal
           </a>
         </nav>
       </footer>

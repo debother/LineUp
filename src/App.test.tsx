@@ -30,41 +30,38 @@ describe('LineUp App UI', () => {
   it('renders quiet legal navigation in footer', () => {
     render(<App />);
 
-    expect(screen.getByRole('link', { name: 'Imprint' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Privacy' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'License' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Legal' })).toBeInTheDocument();
   });
 
-  it('navigates to Imprint, Privacy, and License pages and back', () => {
+  it('navigates to consolidated Legal page and back', () => {
     render(<App />);
 
-    // Click Imprint
-    const imprintLink = screen.getByRole('link', { name: 'Imprint' });
-    fireEvent.click(imprintLink);
+    // Click Legal
+    const legalLink = screen.getByRole('link', { name: 'Legal' });
+    fireEvent.click(legalLink);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Imprint' })).toBeInTheDocument();
-    expect(screen.getByText(/Florian Hoffarth/i)).toBeInTheDocument();
-    expect(screen.getByText(/Ringstr\. 48/i)).toBeInTheDocument();
-    expect(screen.getByText(/64807 Dieburg/i)).toBeInTheDocument();
-    expect(screen.getByText('botherme@debother.com')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Legal Information' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Imprint' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Privacy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'License' })).toBeInTheDocument();
+
+    // Imprint content
+    expect(screen.getAllByText(/Florian Hoffarth/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByText(/Ringstr\. 48/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/64807 Dieburg/i).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('botherme@debother.com').length).toBeGreaterThanOrEqual(1);
+
+    // Privacy content
+    expect(screen.getByText(/Your list stays in your browser\./i)).toBeInTheDocument();
+    expect(screen.getByText(/No accounts/i)).toBeInTheDocument();
+
+    // License content
+    expect(screen.getByText(/Copyright \(c\) 2026 Florian Hoffarth/i)).toBeInTheDocument();
 
     // Click Back to LineUp
     const backLink = screen.getByRole('link', { name: /Back to LineUp/i });
     fireEvent.click(backLink);
     expect(screen.getByLabelText('Your list input')).toBeInTheDocument();
-
-    // Click Privacy
-    const privacyLink = screen.getByRole('link', { name: 'Privacy' });
-    fireEvent.click(privacyLink);
-    expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
-    expect(screen.getByText(/Your list stays in your browser\./i)).toBeInTheDocument();
-    expect(screen.getByText(/No accounts/i)).toBeInTheDocument();
-
-    // Click License
-    const licenseLink = screen.getByRole('link', { name: 'License' });
-    fireEvent.click(licenseLink);
-    expect(screen.getByRole('heading', { level: 1, name: 'License' })).toBeInTheDocument();
-    expect(screen.getByText(/Copyright \(c\) 2026 Florian Hoffarth/i)).toBeInTheDocument();
   });
 
   it('populates and processes sample list when clicking Sample button', () => {
