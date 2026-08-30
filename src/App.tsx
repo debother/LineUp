@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import {
   transformList,
   TransformOptions,
@@ -8,7 +8,6 @@ import {
   DecorationMode,
   DelimiterMode,
 } from './lib/engine';
-import { LegalPage } from './LegalPages';
 
 const SAMPLE_TEXT = `Berlin
   München  
@@ -20,51 +19,10 @@ HAMBURG
 Stuttgart
 Köln`;
 
-type ViewMode = 'app' | 'legal';
-
-function getInitialView(): ViewMode {
-  if (typeof window === 'undefined') return 'app';
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-
-  if (
-    path.includes('/legal') ||
-    path.includes('/imprint') ||
-    path.includes('/privacy') ||
-    path.includes('/license') ||
-    hash.includes('imprint') ||
-    hash.includes('privacy') ||
-    hash.includes('license') ||
-    hash.includes('legal')
-  ) {
-    return 'legal';
-  }
-  return 'app';
-}
-
 export const App: React.FC = () => {
-  const [view, setView] = useState<ViewMode>(getInitialView);
   const [input, setInput] = useState<string>('');
   const [options, setOptions] = useState<TransformOptions>(DEFAULT_OPTIONS);
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
-
-  useEffect(() => {
-    const handleLocationChange = () => {
-      setView(getInitialView());
-    };
-    window.addEventListener('popstate', handleLocationChange);
-    window.addEventListener('hashchange', handleLocationChange);
-    return () => {
-      window.removeEventListener('popstate', handleLocationChange);
-      window.removeEventListener('hashchange', handleLocationChange);
-    };
-  }, []);
-
-  const navigateTo = useCallback((targetPath: string) => {
-    window.history.pushState(null, '', targetPath);
-    setView(getInitialView());
-    window.scrollTo(0, 0);
-  }, []);
 
   const result = useMemo(() => {
     return transformList(input, options);
@@ -109,10 +67,6 @@ export const App: React.FC = () => {
   const handleLoadSample = useCallback(() => {
     setInput(SAMPLE_TEXT);
   }, []);
-
-  if (view === 'legal') {
-    return <LegalPage onNavigateHome={() => navigateTo('/')} />;
-  }
 
   // Transformation details for factual summary
   const details: string[] = [];
@@ -430,15 +384,11 @@ export const App: React.FC = () => {
           <span>LineUp v0.1</span>
         </div>
         <nav className="footer-nav" aria-label="Footer legal links">
-          <a
-            href="/legal/"
-            onClick={e => {
-              e.preventDefault();
-              navigateTo('/legal/');
-            }}
-          >
-            Legal
-          </a>
+          <a href="https://debother.com/impressum/">Imprint</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://debother.com/datenschutz/">Privacy</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/debother/LineUp/blob/main/LICENSE">License</a>
         </nav>
       </footer>
     </div>

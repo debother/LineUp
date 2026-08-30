@@ -6,7 +6,7 @@
     "type":  "module",
     "scripts":  {
                     "dev":  "vite",
-                    "build":  "tsc -b \u0026\u0026 vite build \u0026\u0026 node -e \"const fs = require(\u0027fs\u0027); [\u0027dist/legal\u0027, \u0027dist/imprint\u0027, \u0027dist/privacy\u0027, \u0027dist/license\u0027].forEach(d =\u003e fs.mkdirSync(d, {recursive: true})); [\u0027dist/legal\u0027, \u0027dist/imprint\u0027, \u0027dist/privacy\u0027, \u0027dist/license\u0027].forEach(d =\u003e fs.copyFileSync(\u0027dist/index.html\u0027, d + \u0027/index.html\u0027)); fs.copyFileSync(\u0027dist/index.html\u0027, \u0027dist/404.html\u0027);\"",
+                    "build":  "tsc -b \u0026\u0026 vite build \u0026\u0026 node scripts/build-redirects.mjs",
                     "preview":  "vite preview",
                     "test":  "vitest run",
                     "test:watch":  "vitest"

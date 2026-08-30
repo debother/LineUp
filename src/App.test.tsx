@@ -27,41 +27,20 @@ describe('LineUp App UI', () => {
     expect(copyBtn).toBeDisabled();
   });
 
-  it('renders quiet legal navigation in footer', () => {
+  it('renders quiet legal navigation in footer pointing to canonical URLs', () => {
     render(<App />);
 
-    expect(screen.getByRole('link', { name: 'Legal' })).toBeInTheDocument();
-  });
+    const imprintLink = screen.getByRole('link', { name: 'Imprint' });
+    expect(imprintLink).toBeInTheDocument();
+    expect(imprintLink).toHaveAttribute('href', 'https://debother.com/impressum/');
 
-  it('navigates to consolidated Legal page and back', () => {
-    render(<App />);
+    const privacyLink = screen.getByRole('link', { name: 'Privacy' });
+    expect(privacyLink).toBeInTheDocument();
+    expect(privacyLink).toHaveAttribute('href', 'https://debother.com/datenschutz/');
 
-    // Click Legal
-    const legalLink = screen.getByRole('link', { name: 'Legal' });
-    fireEvent.click(legalLink);
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Legal Information' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Imprint' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Privacy' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'License' })).toBeInTheDocument();
-
-    // Imprint content
-    expect(screen.getAllByText(/Florian Hoffarth/i).length).toBeGreaterThanOrEqual(2);
-    expect(screen.getAllByText(/Ringstr\. 48/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText(/64807 Dieburg/i).length).toBeGreaterThanOrEqual(1);
-    expect(screen.getAllByText('botherme@debother.com').length).toBeGreaterThanOrEqual(1);
-
-    // Privacy content
-    expect(screen.getByText(/Your list stays in your browser\./i)).toBeInTheDocument();
-    expect(screen.getByText(/No accounts/i)).toBeInTheDocument();
-
-    // License content
-    expect(screen.getByText(/Copyright \(c\) 2026 Florian Hoffarth/i)).toBeInTheDocument();
-
-    // Click Back to LineUp
-    const backLink = screen.getByRole('link', { name: /Back to LineUp/i });
-    fireEvent.click(backLink);
-    expect(screen.getByLabelText('Your list input')).toBeInTheDocument();
+    const licenseLink = screen.getByRole('link', { name: 'License' });
+    expect(licenseLink).toBeInTheDocument();
+    expect(licenseLink).toHaveAttribute('href', 'https://github.com/debother/LineUp/blob/main/LICENSE');
   });
 
   it('populates and processes sample list when clicking Sample button', () => {

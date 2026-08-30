@@ -452,122 +452,6 @@ a:hover {
   color: var(--paper-bright);
 }
 
-/* Legal Document View */
-.legal-shell {
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 32px 20px 64px;
-}
-
-.legal-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  border-bottom: 2px solid var(--ink);
-  padding-bottom: 14px;
-  margin-bottom: 32px;
-}
-
-.back-link {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 600;
-  text-decoration: none;
-  color: var(--ink);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.back-link:hover {
-  color: var(--rule-ink);
-  text-decoration: underline;
-}
-
-.legal-content {
-  background: var(--paper);
-  border: 1px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  padding: 32px 28px;
-}
-
-.legal-section-tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--ink-soft);
-  margin: 0 0 8px;
-}
-
-.legal-title {
-  font-size: 28px;
-  font-weight: 700;
-  margin: 0 0 20px;
-  letter-spacing: -0.02em;
-}
-
-.legal-section {
-  margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--edge);
-}
-
-.legal-section:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
-
-.legal-content h2 {
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 12px;
-  border-bottom: 1px solid var(--edge);
-  padding-bottom: 6px;
-}
-
-.legal-content h3 {
-  font-size: 15px;
-  font-weight: 600;
-  margin: 20px 0 8px;
-}
-
-.legal-content p,
-.legal-content li {
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink);
-}
-
-.legal-content ul {
-  padding-left: 20px;
-  margin: 10px 0;
-}
-
-.legal-content address {
-  font-style: normal;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.6;
-  background: var(--bar);
-  border: 1px solid var(--edge);
-  padding: 12px 14px;
-  margin: 12px 0;
-}
-
-.legal-license-pre {
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.6;
-  background: var(--bar);
-  border: 1px solid var(--edge);
-  padding: 16px;
-  white-space: pre-wrap;
-  word-break: break-word;
-}
-
 /* App Footer */
 .app-footer {
   margin-top: 48px;
@@ -611,8 +495,7 @@ a:hover {
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
-  .shell,
-  .legal-shell {
+  .shell {
     padding: 20px 14px 48px;
   }
 
@@ -658,10 +541,6 @@ a:hover {
 
   .btn-copy {
     width: 100%;
-  }
-
-  .legal-content {
-    padding: 20px 16px;
   }
 }
 
