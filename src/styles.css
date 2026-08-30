@@ -479,6 +479,7 @@ a:hover {
   gap: 8px;
 }
 
+.footer-left a,
 .footer-nav a,
 .footer-nav button {
   color: var(--ink-soft);
@@ -487,6 +488,7 @@ a:hover {
   font-size: 12px;
 }
 
+.footer-left a:hover,
 .footer-nav a:hover,
 .footer-nav button:hover {
   color: var(--ink);

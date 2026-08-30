@@ -379,7 +379,9 @@ export const App: React.FC = () => {
       {/* Footer */}
       <footer className="app-footer">
         <div className="footer-left">
-          <span>Debother</span>
+          <span>
+            Made by <a href="https://debother.com/">debother.</a>
+          </span>
           <span>·</span>
           <span>LineUp v0.1</span>
         </div>

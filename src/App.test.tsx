@@ -27,8 +27,14 @@ describe('LineUp App UI', () => {
     expect(copyBtn).toBeDisabled();
   });
 
-  it('renders quiet legal navigation in footer pointing to canonical URLs', () => {
+  it('renders quiet legal navigation and brand link in footer pointing to canonical URLs', () => {
     render(<App />);
+
+    const brandLink = screen.getByRole('link', { name: 'debother.' });
+    expect(brandLink).toBeInTheDocument();
+    expect(brandLink).toHaveAttribute('href', 'https://debother.com/');
+    expect(screen.getByText(/Made by/i)).toBeInTheDocument();
+    expect(screen.getByText('LineUp v0.1')).toBeInTheDocument();
 
     const imprintLink = screen.getByRole('link', { name: 'Imprint' });
     expect(imprintLink).toBeInTheDocument();
