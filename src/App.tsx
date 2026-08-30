@@ -384,9 +384,9 @@ export const App: React.FC = () => {
           <span>LineUp v0.1</span>
         </div>
         <nav className="footer-nav" aria-label="Footer legal links">
-          <a href="https://debother.com/impressum/">Imprint</a>
+          <a href="https://debother.com/imprint/">Imprint</a>
           <span aria-hidden="true">·</span>
-          <a href="https://debother.com/datenschutz/">Privacy</a>
+          <a href="https://debother.com/privacy/">Privacy</a>
           <span aria-hidden="true">·</span>
           <a href="https://github.com/debother/LineUp/blob/main/LICENSE">License</a>
         </nav>

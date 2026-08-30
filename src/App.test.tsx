@@ -32,11 +32,11 @@ describe('LineUp App UI', () => {
 
     const imprintLink = screen.getByRole('link', { name: 'Imprint' });
     expect(imprintLink).toBeInTheDocument();
-    expect(imprintLink).toHaveAttribute('href', 'https://debother.com/impressum/');
+    expect(imprintLink).toHaveAttribute('href', 'https://debother.com/imprint/');
 
     const privacyLink = screen.getByRole('link', { name: 'Privacy' });
     expect(privacyLink).toBeInTheDocument();
-    expect(privacyLink).toHaveAttribute('href', 'https://debother.com/datenschutz/');
+    expect(privacyLink).toHaveAttribute('href', 'https://debother.com/privacy/');
 
     const licenseLink = screen.getByRole('link', { name: 'License' });
     expect(licenseLink).toBeInTheDocument();
