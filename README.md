@@ -4,7 +4,9 @@
 >
 > Paste a messy list. Clean it up. Copy it back.
 
-LineUp is a local-first, single-screen browser utility for cleaning plain-text lists.
+**[Use LineUp online](https://lineup.debother.com/)** — a browser tool by [debother.](https://debother.com/)
+
+Sort a text list, remove duplicates or empty lines, and copy the result. LineUp processes one item per line directly in your browser.
 
 ## Mental Model
 
@@ -57,6 +59,10 @@ npm test
 npm run build
 ```
 
+## Deployment
+
+The live tool is deployed to GitHub Pages by GitHub Actions on pushes to `main`. The deployment depends on a successful test and build job.
+
 ## License
 
-MIT
+[MIT](LICENSE)
